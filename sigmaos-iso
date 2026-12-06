@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# sigmaos-iso — ISO 9660 image tool for SigmaOS.
+# Create, inspect, extract, and mount ISO images via xorriso/genisoimage.
+# Inspired by xorriso(1), isoinfo(1), genisoimage(1), and GNOME Disks "open image".
+#
+# Commands:
+#   sigmaos-iso info FILE.iso            Volume label, dates, file count
+#   sigmaos-iso list FILE.iso [FILTER]   List contents
+#   sigmaos-iso extract FILE.iso DEST    Extract all files
+#   sigmaos-iso extract-file FILE.iso PATH DEST  Extract one file
+#   sigmaos-iso create SRC DEST.iso      Build ISO from directory (Rock Ridge+Joliet)
+#   sigmaos-iso mount FILE.iso MP        Mount loop (sudo)
+#   sigmaos-iso umount MP                Unmount
+#   -h, --help                           Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 no ISO backend.
+
+set -u
+PROG="sigmaos-iso"
+XORRISO="${SIGMAOS_XORRISO:-xorriso}"
+GENISOIMAGE="${SIGMAOS_GENISOIMAGE:-genisoimage}"
+MOUNT="${SIGMAOS_MOUNT:-mount}"
+UMOUNT="${SIGMAOS_UMOUNT:-umount}"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  info FILE.iso                 Volume info
+  list FILE.iso [FILTER]        List contents
+  extract FILE.iso DEST         Extract everything
+  extract-file ISO ISO_PATH OUT Extract single file
+  create SRC DEST.iso           Create ISO from directory
+  mount FILE.iso MP             Mount loop device
+  umount MP                     Unmount
+  -h, --help                    Show this help
+EOF
+}
+
+have_xorriso() { command -v "$XORRISO" >/dev/null 2>&1; }
+have_geniso() { command -v "$GENISOIMAGE" >/dev/null 2>&1; }
+have_isoinfo() { command -v isoinfo >/dev/null 2>&1; }
+
+cmd_info() {
+    local f="${1:-}"
+    [[ -f "$f" ]] || { echo "Usage: $PROG info FILE.iso" >&2; return 1; }
+    if have_xorriso; then
+        "$XORRISO" -indev "$f" -report_el_torito plain 2>/dev/null | head -5
+        "$XORRISO" -indev "$f" -pvd_info 2>/dev/null | grep -E 'Volume Id|Volume Set|Created|File Number|Size'
+    elif have_isoinfo; then
+        isoinfo -d -i "$f" 2>/dev/null | grep -E 'Volume id|Volume set id|Created|File number|Volume size'
+    else
+        echo "$PROG: neither xorriso nor isoinfo installed" >&2; return 2
+    fi
+}
+
+cmd_list() {
+    local f="${1:-}" filt="${2:-}"
+    [[ -f "$f" ]] || { echo "Usage: $PROG list FILE.iso [FILTER]" >&2; return 1; }
+    if have_xorriso; then
+        "$XORRISO" -indev "$f" -find / -type f -exec lsdl 2>/dev/null | grep -i "$filt" | head -40
+    elif have_isoinfo; then
+        isoinfo -i "$f" -R -l 2>/dev/null | grep -i "$filt" | head -40
+    else
+        echo "$PROG: neither xorriso nor isoinfo installed" >&2; return 2
+    fi
+}
+
+cmd_extract() {
+    local f="${1:-}" dest="${2:-}"
+    [[ -f "$f" && -n "$dest" ]] || { echo "Usage: $PROG extract FILE.iso DEST" >&2; return 1; }
+    mkdir -p "$dest"
+    if have_xorriso; then
+        "$XORRISO" -osirrox on -indev "$f" -extract / "$dest" && echo "extracted: $f -> $dest"
+    else
+        cmd_mount "$f" "$dest.mnt" && cp -a "$dest.mnt/." "$dest/" && cmd_umount "$dest.mnt" && rm -rf "$dest.mnt"
+    fi
+}
+
+cmd_extract_file() {
+    local f="${1:-}" path="${2:-}" out="${3:-}"
+    [[ -f "$f" && -n "$path" && -n "$out" ]] || {
+        echo "Usage: $PROG extract-file FILE.iso ISO_PATH OUT" >&2; return 1; }
+    if have_xorriso; then
+        "$XORRISO" -osirrox on -indev "$f" -extract "$path" "$out" && echo "extracted: $path -> $out"
+    elif have_isoinfo; then
+        isoinfo -i "$f" -x "$path" > "$out" && echo "extracted: $path -> $out"
+    else
+        echo "$PROG: neither xorriso nor isoinfo installed" >&2; return 2
+    fi
+}
+
+cmd_create() {
+    if have_xorriso; then
+        local src="${1:-}" dest="${2:-}"
+        [[ -d "$src" && -n "$dest" ]] || { echo "Usage: $PROG create SRC DEST.iso" >&2; return 1; }
+        "$XORRISO" -as mkisofs -r -J -V "SIGMAOS_$(basename "$src" | tr 'a-z' 'A-Z')" -o "$dest" "$src" && echo "created: $dest"
+    elif have_geniso; then
+        local src="${1:-}" dest="${2:-}"
+        [[ -d "$src" && -n "$dest" ]] || { echo "Usage: $PROG create SRC DEST.iso" >&2; return 1; }
+        "$GENISOIMAGE" -r -J -V "SIGMAOS_$(basename "$src" | tr 'a-z' 'A-Z')" -o "$dest" "$src" && echo "created: $dest"
+    else
+        echo "$PROG: neither xorriso nor genisoimage installed" >&2; return 2
+    fi
+}
+
+cmd_mount() {
+    have_xorriso || command -v "$MOUNT" >/dev/null 2>&1 || {
+        echo "$PROG: mount tools missing" >&2; return 2; }
+    local f="${1:-}" mp="${2:-}"
+    [[ -f "$f" && -n "$mp" ]] || { echo "Usage: $PROG mount FILE.iso MP" >&2; return 1; }
+    mkdir -p "$mp" 2>/dev/null || true
+    $SUDO "$MOUNT" -o loop,ro "$f" "$mp" && echo "mounted: $f -> $mp"
+}
+
+cmd_umount() {
+    local mp="${1:-}"
+    [[ -n "$mp" ]] || { echo "Usage: $PROG umount MP" >&2; return 1; }
+    $SUDO "$UMOUNT" "$mp" && echo "unmounted: $mp"
+}
+
+case "${1:-}" in
+    info)         shift; cmd_info "$@" ;;
+    list)         shift; cmd_list "$@" ;;
+    extract)      shift; cmd_extract "$@" ;;
+    extract-file) shift; cmd_extract_file "$@" ;;
+    create)       shift; cmd_create "$@" ;;
+    mount)        shift; cmd_mount "$@" ;;
+    umount)       shift; cmd_umount "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")           usage >&2; exit 1 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
