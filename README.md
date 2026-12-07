@@ -1,4 +1,4 @@
-# SigmaOS-iso
+# SigmaOS-iso9660
 
 ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
 
