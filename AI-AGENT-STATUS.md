@@ -10,14 +10,14 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
 - **Implementation:** Shell tool(s): sigmaos-iso
 - **Language:** shell · **Maturity:** Stable
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** test: add smoke tests (syntax, help output, unknown-command rejection) (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-iso9660.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 1
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** iso-images
