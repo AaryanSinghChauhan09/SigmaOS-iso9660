@@ -1,6 +1,6 @@
 ---
 name: sigmaos-iso9660-maintenance
-description: Maintain SigmaOS-iso9660 (sigmaos): ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
+description: "Maintain SigmaOS-iso9660 (sigmaos): ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo)."
 ---
 
 # SigmaOS-iso9660 Maintenance & Parity Skill
