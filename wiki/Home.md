@@ -4,7 +4,7 @@ ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
 
 ## Overview
 
-`SigmaOS-iso9660` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-iso9660` — ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
