@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-iso9660
 - **Description:** ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
-- **Implementation:** Rust crate — 1 source file(s), ~50 LOC + shell tool(s): `sigmaos-iso`
+- **Implementation:** Rust — 1 source file(s), ~50 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-iso`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status from STATUS.md + README touch-ups (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
