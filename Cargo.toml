@@ -3,7 +3,7 @@ name = "sigmaos-iso9660"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-iso9660"
+description = "ISO 9660 tool â info/list/extract/create/mount (xorriso+isoinfo)."
 [[bin]]
 name = "sigmaos-iso9660"
 path = "src/main.rs"
