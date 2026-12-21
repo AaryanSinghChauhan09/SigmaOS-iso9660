@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-iso9660` code, tests, manifests, or d
 | **Category** | Utilities |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "iso-images" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented (Tests Missing/Unverified)
+- **Maturity:** Stable
+- **Test Evidence:** bash -n clean; live-verified where backend present
+- **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 4f6b46f; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
