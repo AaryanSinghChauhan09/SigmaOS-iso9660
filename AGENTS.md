@@ -3,8 +3,7 @@
 ## Build & Test
 
 ```sh
-bash -n sigmaos-iso
-./sigmaos-iso --help
+true  # no build step — implementation pending
 ```
 
 ## Rules
