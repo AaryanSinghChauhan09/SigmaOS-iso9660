@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-iso9660 (sigmaos, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-iso9660 (sigmaos, Shell).
 ---
 
 # SigmaOS-iso9660 — Debian & Linux Mint Parity Skill
@@ -10,7 +10,7 @@ Apply this skill when aligning `SigmaOS-iso9660` (`Live Image, Installer, Presee
 ## 1. Domain Parity Benchmarks (Internal Reference Only)
 
 - **Debian Benchmark:** Debian `live-build`, `mmdebstrap`, `debian-installer` `preseed.cfg`, and `trixie` suite pinning
-- **Linux Mint Benchmark:** Linux Mint `live-installer`, `mintwelcome`, `mintlocale`, and `mintstick` guided user experience
+- **Linux Mint Benchmark:** Linux Mint `live-installer`/`mintstick`, Pop!_OS `popsicle`/recovery refresh, and Bodhi minimal low-RAM live profile
 - **Contract:** `provides`: `iso-images` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
