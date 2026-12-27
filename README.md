@@ -2,8 +2,8 @@
 
 - **Description:** ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-iso`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-iso`
 - **Tests:** `tests/` present
 - **Provides:** `iso-images`
 
@@ -29,10 +29,6 @@ bash -n clean; live-verified where backend present
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-iso --help
 ```
 
@@ -44,7 +40,8 @@ bash -n clean; live-verified where backend present
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-iso
+./sigmaos-iso
 ```
 
 ## Agent notes
