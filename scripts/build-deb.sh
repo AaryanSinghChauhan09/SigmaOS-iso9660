@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
- ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
+ SigmaOS component: ISO 9660 tool — info/list/extract/create/mount (xorriso+isoinfo).
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
